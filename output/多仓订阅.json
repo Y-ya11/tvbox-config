@@ -1,20 +1,20 @@
 {
-  "urls": [
+  "storeHouse": [
     {
-      "name": "X4菠菜园",
-      "url": "https://cdn.jsdelivr.net/gh/Y-ya11/tvbox-config@main/output/X4.json"
+      "sourceName": "X4菠菜园",
+      "sourceUrl": "https://cdn.jsdelivr.net/gh/Y-ya11/tvbox-config@main/output/X4.json"
     },
     {
-      "name": "饭太硬",
-      "url": "https://cdn.jsdelivr.net/gh/Y-ya11/tvbox-config@main/output/fantaiying.json"
+      "sourceName": "饭太硬",
+      "sourceUrl": "https://cdn.jsdelivr.net/gh/Y-ya11/tvbox-config@main/output/fantaiying.json"
     },
     {
-      "name": "摸鱼",
-      "url": "https://cdn.jsdelivr.net/gh/Y-ya11/tvbox-config@main/output/moyu.json"
+      "sourceName": "摸鱼",
+      "sourceUrl": "https://cdn.jsdelivr.net/gh/Y-ya11/tvbox-config@main/output/moyu.json"
     },
     {
-      "name": "王二小",
-      "url": "https://cdn.jsdelivr.net/gh/Y-ya11/tvbox-config@main/output/wangerxiao.json"
+      "sourceName": "王二小",
+      "sourceUrl": "https://cdn.jsdelivr.net/gh/Y-ya11/tvbox-config@main/output/wangerxiao.json"
     }
   ]
 }
