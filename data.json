@@ -141,18 +141,5 @@
       { "tag": "备份四线", "url": "https://0.cdz.qzz.io/tvbox/live/suxuang.m3u" },
       { "tag": "备份五线", "url": "https://0.wdzb.eu.cc/tvbox/live/suxuang.m3u" }
     ]
-  },
-  {
-    "cat": "live",
-    "name": "Guovin",
-    "size": "387.1K",
-    "lines": [
-      { "tag": "原始线路", "url": "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/result.m3u" },
-      { "tag": "分流线路", "url": "https://0.wudaozhe.net/tvbox/live/Guovin.m3u" },
-      { "tag": "全球线路", "url": "https://1.wudaozhe.net/tvbox/live/Guovin.m3u" },
-      { "tag": "备份三线", "url": "https://0.12yue.de5.net/tvbox/live/Guovin.m3u" },
-      { "tag": "备份四线", "url": "https://0.cdz.qzz.io/tvbox/live/Guovin.m3u" },
-      { "tag": "备份五线", "url": "https://0.wdzb.eu.cc/tvbox/live/Guovin.m3u" }
-    ]
   }
 ]
