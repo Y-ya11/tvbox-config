@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -42,7 +41,7 @@ header h1{font-size:18px;font-weight:700}
 </div>
 
 <div class="follow" onclick="copyText('太阳之地', this)">
-  点击复制公众号名称“太阳之地”，去微信搜索关注
+  点击复制公众号名称：太阳之地
 </div>
 
 <div class="tabs">
@@ -131,11 +130,38 @@ function filterCards(keyword) {
 }
 
 function copyText(text, btn) {
-  navigator.clipboard.writeText(text).then(()=>{
-    const old = btn.innerText;
-    btn.innerText = '已复制';
-    setTimeout(()=>btn.innerText=old, 1200);
-  });
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showCopied(btn)).catch(() => fallbackCopy(text, btn));
+  } else {
+    fallbackCopy(text, btn);
+  }
+}
+
+function fallbackCopy(text, btn) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.left = '-9999px';
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  try {
+    const ok = document.execCommand('copy');
+    if (ok) {
+      showCopied(btn);
+    } else {
+      alert('自动复制失败，请长按复制：\n' + text);
+    }
+  } catch (e) {
+    alert('自动复制失败，请长按复制：\n' + text);
+  }
+  document.body.removeChild(ta);
+}
+
+function showCopied(btn) {
+  const old = btn.innerText;
+  btn.innerText = '已复制';
+  setTimeout(() => btn.innerText = old, 1200);
 }
 
 async function loadData() {
