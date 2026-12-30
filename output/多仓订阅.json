@@ -1,1 +1,20 @@
-{<br/>  "urls": [<br/>    {<br/>      "name": "饭太硬",<br/>      "url": "https://cdn.jsdelivr.net/gh/Y-ya11/tvbox-config@main/output/fantaiying.json"<br/>    },<br/>    {<br/>      "name": "摸鱼",<br/>      "url": "https://cdn.jsdelivr.net/gh/Y-ya11/tvbox-config@main/output/moyu.json"<br/>    },<br/>    {<br/>      "name": "王二小",<br/>      "url": "https://cdn.jsdelivr.net/gh/Y-ya11/tvbox-config@main/output/wangerxiao.json"<br/>    },<br/>    {<br/>      "name": "X4菠菜园",<br/>      "url": "https://cdn.jsdelivr.net/gh/Y-ya11/tvbox-config@main/output/X4.json"<br/>    }<br/>  ]<br/>}
+{
+  "urls": [
+    {
+      "name": "X4菠菜园",
+      "url": "https://cdn.jsdelivr.net/gh/Y-ya11/tvbox-config@main/output/X4.json"
+    },
+    {
+      "name": "饭太硬",
+      "url": "https://cdn.jsdelivr.net/gh/Y-ya11/tvbox-config@main/output/fantaiying.json"
+    },
+    {
+      "name": "摸鱼",
+      "url": "https://cdn.jsdelivr.net/gh/Y-ya11/tvbox-config@main/output/moyu.json"
+    },
+    {
+      "name": "王二小",
+      "url": "https://cdn.jsdelivr.net/gh/Y-ya11/tvbox-config@main/output/wangerxiao.json"
+    }
+  ]
+}
