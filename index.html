@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -32,7 +33,7 @@ header h1{font-size:18px;font-weight:700}
 <body>
 
 <header>
-  <h1>海量接口搬运备份</h1>
+  <h1>海量接口搬运</h1>
 </header>
 
 <div class="sub">
@@ -40,8 +41,8 @@ header h1{font-size:18px;font-weight:700}
   <span style="color:#3b82f6">关注公众号获取最新接口</span>
 </div>
 
-<div class="follow" onclick="copyText('你的公众号名称', this)">
-  点击复制公众号名称，去微信搜索关注
+<div class="follow" onclick="copyText('太阳之地', this)">
+  点击复制公众号名称“太阳之地”，去微信搜索关注
 </div>
 
 <div class="tabs">
@@ -62,76 +63,21 @@ header h1{font-size:18px;font-weight:700}
   <p style="font-size:13px;color:#4b5563;line-height:1.8">
     本页面为个人整理的影视仓/TVBox 接口导航。<br>
     接口来源为公开网络，仅做搬运备份，请勿用于商业用途。<br>
-    每天自动更新，失效请切换其他线路。
+    每天自动更新，失效请切换其他线路。<br>
+    公众号：太阳之地
   </p>
 </div>
 
 <div class="footer">GitHub Pages · 每日自动更新</div>
 
 <script>
-const data = [
-  {
-    cat: 'vod',
-    name: '饭太硬',
-    time: '备份时间 2026年12月28日',
-    size: '15.3K',
-    lines: [
-      {tag:'原始线路', url:'http://www.饭太硬.net/tv'},
-      {tag:'备份线路', url:'https://3.wudaozhe.net/tvbox/饭太硬.json'}
-    ]
-  },
-  {
-    cat: 'vod',
-    name: '肥猫',
-    time: '备份时间 2026年12月28日',
-    size: '16.3K',
-    lines: [
-      {tag:'原始线路', url:'http://肥猫.net/tv'},
-      {tag:'备份线路', url:'https://3.wudaozhe.net/tvbox/肥猫.json'}
-    ]
-  },
-  {
-    cat: 'vod',
-    name: '摸鱼',
-    time: '备份时间 2026年12月28日',
-    size: '27.1K',
-    lines: [
-      {tag:'原始线路', url:'http://我不是.摸鱼儿.top'},
-      {tag:'备份线路', url:'https://3.wudaozhe.net/tvbox/摸鱼.json'}
-    ]
-  },
-  {
-    cat: 'vod',
-    name: '王二小',
-    time: '备份时间 2026年12月28日',
-    size: '23.9K',
-    lines: [
-      {tag:'原始线路', url:'https://9280.kstore.vip/aiwex.json'},
-      {tag:'备份线路', url:'https://3.wudaozhe.net/tvbox/王二小.json'}
-    ]
-  },
-  {
-    cat: 'vod',
-    name: '潇洒',
-    time: '备份时间 2026年12月28日',
-    size: '36.1K',
-    lines: [
-      {tag:'原始线路', url:'https://9877.kstore.space/sun.json'},
-      {tag:'备份线路', url:'https://3.wudaozhe.net/tvbox/潇洒.json'}
-    ]
-  },
-  {
-    cat: 'vod',
-    name: 'X4菠菜园',
-    time: '自动更新',
-    size: '自建',
-    lines: [
-      {tag:'自建加速', url:'https://fastly.jsdelivr.net/gh/Y-ya11/tvbox-config@main/output/X4.json'}
-    ]
-  }
-];
-
+let data = [];
 let currentCat = 'vod';
+
+function todayStr() {
+  const d = new Date();
+  return `备份时间 ${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日`;
+}
 
 function render(cat, keyword = '') {
   const list = document.getElementById('list');
@@ -144,12 +90,14 @@ function render(cat, keyword = '') {
     return;
   }
 
-  const filtered = data.filter(item => item.cat === cat && (!keyword || item.name.includes(keyword) || item.lines.some(l => l.url.includes(keyword))));
+  const filtered = data.filter(item => item.cat === cat && (!keyword || item.name.includes(keyword) || (item.lines && item.lines.some(l => l.url.includes(keyword)))));
 
   if (!filtered.length) {
     list.innerHTML = '<div class="card" style="text-align:center;color:#9ca3af">暂无内容</div>';
     return;
   }
+
+  const dateNow = todayStr();
 
   filtered.forEach(item => {
     const card = document.createElement('div');
@@ -157,7 +105,7 @@ function render(cat, keyword = '') {
     card.innerHTML = `
       <div class="card-top">
         <h2>${item.name}</h2>
-        <div><span class="time">${item.time}</span> <span class="size">${item.size}</span></div>
+        <div><span class="time">${item.time || dateNow}</span> <span class="size">${item.size || ''}</span></div>
       </div>
       ${item.lines.map(line => `
         <div class="row">
@@ -190,7 +138,17 @@ function copyText(text, btn) {
   });
 }
 
-render('vod');
+async function loadData() {
+  try {
+    const res = await fetch('./data.json?t=' + Date.now());
+    data = await res.json();
+    render('vod');
+  } catch(e) {
+    document.getElementById('list').innerHTML = '<div class="card">数据加载失败，请刷新重试</div>';
+  }
+}
+
+loadData();
 </script>
 </body>
 </html>
