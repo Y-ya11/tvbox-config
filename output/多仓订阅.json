@@ -1,20 +1,28 @@
 {
-  "storeHouse": [
+  "urls": [
     {
-      "sourceName": "X4菠菜园",
-      "sourceUrl": "https://cdn.jsdelivr.net/gh/Y-ya11/tvbox-config@main/output/X4.json"
+      "name": "X4菠菜园",
+      "url": "https://fastly.jsdelivr.net/gh/Y-ya11/tvbox-config@main/output/X4.json"
     },
     {
-      "sourceName": "饭太硬",
-      "sourceUrl": "https://cdn.jsdelivr.net/gh/Y-ya11/tvbox-config@main/output/fantaiying.json"
+      "name": "饭太硬",
+      "url": "https://fastly.jsdelivr.net/gh/Y-ya11/tvbox-config@main/output/fantaiying.json"
     },
     {
-      "sourceName": "摸鱼",
-      "sourceUrl": "https://cdn.jsdelivr.net/gh/Y-ya11/tvbox-config@main/output/moyu.json"
+      "name": "肥猫",
+      "url": "https://fastly.jsdelivr.net/gh/Y-ya11/tvbox-config@main/output/feimao.json"
     },
     {
-      "sourceName": "王二小",
-      "sourceUrl": "https://cdn.jsdelivr.net/gh/Y-ya11/tvbox-config@main/output/wangerxiao.json"
+      "name": "摸鱼",
+      "url": "https://fastly.jsdelivr.net/gh/Y-ya11/tvbox-config@main/output/moyu.json"
+    },
+    {
+      "name": "王二小",
+      "url": "https://fastly.jsdelivr.net/gh/Y-ya11/tvbox-config@main/output/wangerxiao.json"
+    },
+    {
+      "name": "潇洒",
+      "url": "https://fastly.jsdelivr.net/gh/Y-ya11/tvbox-config@main/output/xiaosha.json"
     }
   ]
 }
