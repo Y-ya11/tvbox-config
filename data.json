@@ -1,0 +1,55 @@
+[
+  {
+    "cat": "vod",
+    "name": "饭太硬",
+    "size": "15.3K",
+    "lines": [
+      { "tag": "原始线路", "url": "http://www.饭太硬.net/tv" },
+      { "tag": "备份线路", "url": "https://3.wudaozhe.net/tvbox/饭太硬.json" }
+    ]
+  },
+  {
+    "cat": "vod",
+    "name": "肥猫",
+    "size": "16.3K",
+    "lines": [
+      { "tag": "原始线路", "url": "http://肥猫.net/tv" },
+      { "tag": "备份线路", "url": "https://3.wudaozhe.net/tvbox/肥猫.json" }
+    ]
+  },
+  {
+    "cat": "vod",
+    "name": "摸鱼",
+    "size": "27.1K",
+    "lines": [
+      { "tag": "原始线路", "url": "http://我不是.摸鱼儿.top" },
+      { "tag": "备份线路", "url": "https://3.wudaozhe.net/tvbox/摸鱼.json" }
+    ]
+  },
+  {
+    "cat": "vod",
+    "name": "王二小",
+    "size": "23.9K",
+    "lines": [
+      { "tag": "原始线路", "url": "https://9280.kstore.vip/aiwex.json" },
+      { "tag": "备份线路", "url": "https://3.wudaozhe.net/tvbox/王二小.json" }
+    ]
+  },
+  {
+    "cat": "vod",
+    "name": "潇洒",
+    "size": "36.1K",
+    "lines": [
+      { "tag": "原始线路", "url": "https://9877.kstore.space/sun.json" },
+      { "tag": "备份线路", "url": "https://3.wudaozhe.net/tvbox/潇洒.json" }
+    ]
+  },
+  {
+    "cat": "vod",
+    "name": "X4菠菜园",
+    "size": "自建",
+    "lines": [
+      { "tag": "自建加速", "url": "https://fastly.jsdelivr.net/gh/Y-ya11/tvbox-config@main/output/X4.json" }
+    ]
+  }
+]
