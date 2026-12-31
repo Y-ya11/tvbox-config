@@ -10,6 +10,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;backgrou
 header{display:flex;align-items:center;justify-content:space-between;background:#fff;padding:12px 14px;border-radius:16px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
 header h1{font-size:18px;font-weight:700}
 .sub{text-align:center;font-size:12px;color:#6b7280;margin-bottom:12px;line-height:1.6}
+.sub .gzh{color:#3b82f6;cursor:pointer}
 .follow{margin-top:12px;background:#eef4ff;border-radius:12px;padding:10px;text-align:center;font-size:13px;color:#2563eb;cursor:pointer}
 .tabs{display:flex;gap:8px;background:#fff;padding:10px;border-radius:14px;margin-bottom:12px;overflow-x:auto}
 .tabs button{border:1px solid #93c5fd;background:#fff;color:#2563eb;border-radius:20px;padding:6px 14px;font-size:14px;white-space:nowrap}
@@ -37,19 +38,20 @@ header h1{font-size:18px;font-weight:700}
 
 <div class="sub">
   备用数据源，防屏不迷路<br>
-  <span style="color:#3b82f6">关注公众号获取最新接口</span>
+  <span class="gzh" onclick="copyText('太阳之地', this)">关注公众号获取最新接口：太阳之地</span>
 </div>
 
-<div class="follow" onclick="copyText('太阳之地', this)">
-  点击复制公众号名称：太阳之地
+<div class="follow" onclick="copyText('chongfudehaofan', this)">
+  点击复制微信号：chongfudehaofan
+  <br><span style="font-size:12px">加微信防失联，领最新接口与影视、音乐、小说软件</span>
 </div>
 
 <div class="tabs">
   <button class="active" onclick="switchTab('vod', this)">点播</button>
   <button onclick="switchTab('live', this)">直播</button>
-  <button onclick="switchTab('down', this)">下载</button>
-  <button onclick="switchTab('fast', this)">快链</button>
-  <button onclick="switchTab('more', this)">更多</button>
+  <button onclick="switchTab('music', this)">音源</button>
+  <button onclick="switchTab('novel', this)">小说源</button>
+  <button onclick="switchTab('soft', this)">软件推荐</button>
   <button onclick="switchTab('about', this)">关于</button>
 </div>
 
@@ -63,7 +65,8 @@ header h1{font-size:18px;font-weight:700}
     本页面为个人整理的影视仓/TVBox 接口导航。<br>
     接口来源为公开网络，仅做搬运备份，请勿用于商业用途。<br>
     每天自动更新，失效请切换其他线路。<br>
-    公众号：太阳之地
+    公众号：太阳之地<br>
+    微信号：chongfudehaofan
   </p>
 </div>
 
@@ -147,12 +150,9 @@ function fallbackCopy(text, btn) {
   ta.select();
   try {
     const ok = document.execCommand('copy');
-    if (ok) {
-      showCopied(btn);
-    } else {
-      alert('自动复制失败，请长按复制：\n' + text);
-    }
-  } catch (e) {
+    if (ok) showCopied(btn);
+    else alert('自动复制失败，请长按复制：\n' + text);
+  } catch(e) {
     alert('自动复制失败，请长按复制：\n' + text);
   }
   document.body.removeChild(ta);
