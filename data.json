@@ -141,5 +141,21 @@
       { "tag": "备份四线", "url": "https://0.cdz.qzz.io/tvbox/live/suxuang.m3u" },
       { "tag": "备份五线", "url": "https://0.wdzb.eu.cc/tvbox/live/suxuang.m3u" }
     ]
+  },
+  {
+    "cat": "soft",
+    "name": "影视仓手机最新版",
+    "size": "夸克网盘",
+    "lines": [
+      { "tag": "网盘链接", "url": "https://pan.quark.cn/s/b5e13d95ecfb" }
+    ]
+  },
+  {
+    "cat": "soft",
+    "name": "影视仓TV最新版",
+    "size": "夸克网盘",
+    "lines": [
+      { "tag": "网盘链接", "url": "https://pan.quark.cn/s/b5e13d95ecfb" }
+    ]
   }
 ]
