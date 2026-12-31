@@ -28,6 +28,15 @@ header h1{font-size:18px;font-weight:700}
 .copy-btn:active{background:#2563eb}
 .hide{display:none}
 .footer{text-align:center;font-size:12px;color:#9ca3af;margin:18px 0}
+.mask{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:18px;z-index:99}
+.mask.show{display:flex}
+.modal{background:#fff;border-radius:16px;padding:16px;width:100%;max-width:420px}
+.modal h3{font-size:15px;margin-bottom:10px}
+.modal textarea{width:100%;height:96px;border:1px solid #e5e7eb;border-radius:10px;padding:10px;font-size:13px;color:#2563eb;word-break:break-all;resize:none}
+.modal-btns{display:flex;gap:10px;margin-top:12px}
+.modal-btns button{flex:1;border:0;border-radius:10px;padding:10px;font-size:14px}
+.mb-copy{background:#3b82f6;color:#fff}
+.mb-close{background:#e5e7eb;color:#374151}
 </style>
 </head>
 <body>
@@ -38,12 +47,12 @@ header h1{font-size:18px;font-weight:700}
 
 <div class="sub">
   备用数据源，防屏不迷路<br>
-  <span class="gzh" id="gzhText" onclick="copyEl(this)">关注公众号获取最新接口：太阳之地</span>
+  <span class="gzh" onclick="copyFixed('太阳之地', this)">关注公众号获取最新接口：太阳之地</span>
 </div>
 
-<div class="follow" id="wxText" onclick="copyEl(this)">
+<div class="follow" onclick="copyFixed('chongfudehaofan', this)">
   点击复制微信号：chongfudehaofan
-  <br><span style="font-size:12px" id="wxSub">加微信防失联，领最新接口与影视、音乐、小说软件</span>
+  <br><span style="font-size:12px">加微信防失联，领最新接口与影视、音乐、小说软件</span>
 </div>
 
 <div class="tabs">
@@ -72,13 +81,29 @@ header h1{font-size:18px;font-weight:700}
 
 <div class="footer">GitHub Pages · 每日自动更新</div>
 
+<div id="mask" class="mask" onclick="closeModal(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <h3>长按下方链接复制</h3>
+    <textarea id="copyBox" readonly></textarea>
+    <div class="modal-btns">
+      <button class="mb-copy" onclick="modalCopy()">再试一次复制</button>
+      <button class="mb-close" onclick="closeModal()">关闭</button>
+    </div>
+  </div>
+</div>
+
 <script>
 let data = [];
 let currentCat = 'vod';
+let pendingText = '';
 
 function todayStr() {
   const d = new Date();
   return `备份时间 ${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日`;
+}
+
+function escapeAttr(str) {
+  return String(str).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 }
 
 function render(cat, keyword = '') {
@@ -113,7 +138,7 @@ function render(cat, keyword = '') {
         <div class="row">
           <span class="tag">${line.tag}</span>
           <div class="url">${line.url}</div>
-          <button class="copy-btn" onclick="copyRow(this)">复制</button>
+          <button class="copy-btn" data-copy="${escapeAttr(line.url)}" onclick="copyRow(this)">复制</button>
         </div>
       `).join('')}
     `;
@@ -132,42 +157,74 @@ function filterCards(keyword) {
   render(currentCat, keyword);
 }
 
-function copyEl(el) {
-  let text = '';
-  if (el.id === 'gzhText') text = '太阳之地';
-  else if (el.id === 'wxText') text = 'chongfudehaofan';
-  else text = el.innerText.trim();
-  copyText(text, el);
-}
-
 function copyRow(btn) {
-  const row = btn.closest('.row');
-  const url = row.querySelector('.url').innerText.trim();
-  copyText(url, btn);
+  const text = btn.getAttribute('data-copy') || '';
+  copyFixed(text, btn);
 }
 
-function copyText(text, btn) {
-  const ta = document.createElement('textarea');
-  ta.value = text;
-  ta.setAttribute('readonly', '');
-  ta.style.position = 'fixed';
-  ta.style.left = '-9999px';
-  ta.style.top = '0';
-  document.body.appendChild(ta);
-  ta.focus();
-  ta.select();
-  ta.setSelectionRange(0, ta.value.length);
+function isMobile() {
+  return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+}
+
+function copyFixed(text, btn) {
+  if (!text) return;
+  pendingText = text;
+  if (isMobile()) {
+    openModal(text);
+    return;
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showCopied(btn)).catch(() => openModal(text));
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    if (ok) showCopied(btn);
+    else openModal(text);
+  }
+}
+
+function openModal(text) {
+  const mask = document.getElementById('mask');
+  const box = document.getElementById('copyBox');
+  box.value = text;
+  mask.classList.add('show');
+  setTimeout(() => {
+    box.focus();
+    box.select();
+    box.setSelectionRange(0, box.value.length);
+  }, 100);
+}
+
+function modalCopy() {
+  const box = document.getElementById('copyBox');
+  box.focus();
+  box.select();
+  box.setSelectionRange(0, box.value.length);
   try {
     const ok = document.execCommand('copy');
-    if (ok) showCopied(btn);
-    else alert('自动复制失败，请长按复制：\n' + text);
-  } catch(e) {
-    alert('自动复制失败，请长按复制：\n' + text);
-  }
-  document.body.removeChild(ta);
+    if (ok) {
+      closeModal();
+      return;
+    }
+  } catch(e) {}
+  alert('请长按上面的输入框内容手动复制');
+}
+
+function closeModal(e) {
+  const mask = document.getElementById('mask');
+  if (e && e.target && e.target.id !== 'mask') return;
+  mask.classList.remove('show');
 }
 
 function showCopied(btn) {
+  if (!btn) return;
   const old = btn.innerText;
   btn.innerText = '已复制';
   setTimeout(() => btn.innerText = old, 1200);
