@@ -23,7 +23,7 @@ header h1{font-size:18px;font-weight:700}
 .size{font-size:12px;color:#6b7280}
 .row{display:flex;align-items:center;justify-content:space-between;background:#f4f7ff;border-radius:22px;padding:10px 12px;margin-top:8px}
 .tag{font-size:11px;color:#2563eb;background:#e0ecff;border-radius:12px;padding:3px 8px;margin-right:8px;white-space:nowrap}
-.url{font-size:12px;color:#2563eb;word-break:break-all;flex:1;margin-right:8px;line-height:1.4}
+.url{font-size:12px;color:#2563eb;word-break:break-all;flex:1;margin-right:8px;line-height:1.4;user-select:text}
 .copy-btn{background:#3b82f6;color:#fff;border:0;border-radius:18px;padding:6px 12px;font-size:12px;white-space:nowrap}
 .copy-btn:active{background:#2563eb}
 .hide{display:none}
@@ -38,12 +38,12 @@ header h1{font-size:18px;font-weight:700}
 
 <div class="sub">
   备用数据源，防屏不迷路<br>
-  <span class="gzh" onclick="copyText('太阳之地', this)">关注公众号获取最新接口：太阳之地</span>
+  <span class="gzh" id="gzhText" onclick="copyEl(this)">关注公众号获取最新接口：太阳之地</span>
 </div>
 
-<div class="follow" onclick="copyText('chongfudehaofan', this)">
+<div class="follow" id="wxText" onclick="copyEl(this)">
   点击复制微信号：chongfudehaofan
-  <br><span style="font-size:12px">加微信防失联，领最新接口与影视、音乐、小说软件</span>
+  <br><span style="font-size:12px" id="wxSub">加微信防失联，领最新接口与影视、音乐、小说软件</span>
 </div>
 
 <div class="tabs">
@@ -113,7 +113,7 @@ function render(cat, keyword = '') {
         <div class="row">
           <span class="tag">${line.tag}</span>
           <div class="url">${line.url}</div>
-          <button class="copy-btn" onclick="copyText('${line.url}', this)">复制</button>
+          <button class="copy-btn" onclick="copyRow(this)">复制</button>
         </div>
       `).join('')}
     `;
@@ -132,6 +132,20 @@ function filterCards(keyword) {
   render(currentCat, keyword);
 }
 
+function copyEl(el) {
+  let text = '';
+  if (el.id === 'gzhText') text = '太阳之地';
+  else if (el.id === 'wxText') text = 'chongfudehaofan';
+  else text = el.innerText.trim();
+  copyText(text, el);
+}
+
+function copyRow(btn) {
+  const row = btn.closest('.row');
+  const url = row.querySelector('.url').innerText.trim();
+  copyText(url, btn);
+}
+
 function copyText(text, btn) {
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(text).then(() => showCopied(btn)).catch(() => fallbackCopy(text, btn));
@@ -143,11 +157,14 @@ function copyText(text, btn) {
 function fallbackCopy(text, btn) {
   const ta = document.createElement('textarea');
   ta.value = text;
+  ta.setAttribute('readonly', '');
   ta.style.position = 'fixed';
   ta.style.left = '-9999px';
+  ta.style.top = '0';
   document.body.appendChild(ta);
   ta.focus();
   ta.select();
+  ta.setSelectionRange(0, ta.value.length);
   try {
     const ok = document.execCommand('copy');
     if (ok) showCopied(btn);
