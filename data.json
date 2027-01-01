@@ -78,6 +78,19 @@
     ]
   },
   {
+    "cat": "vod",
+    "name": "小米",
+    "size": "24.3K",
+    "lines": [
+      { "tag": "原始线路", "url": "https://gh-proxy.org/raw.githubusercontent.com/ggrrtyyiii/CatVodSpider/refs/heads/main/json/demo.json" },
+      { "tag": "分流线路", "url": "https://0.wudaozhe.net/tvbox/小米.json" },
+      { "tag": "全球线路", "url": "https://1.wudaozhe.net/tvbox/小米.json" },
+      { "tag": "备份三线", "url": "https://0.12yue.de5.net/tvbox/小米.json" },
+      { "tag": "备份四线", "url": "https://0.cdz.qzz.io/tvbox/小米.json" },
+      { "tag": "备份五线", "url": "https://0.wdzb.eu.cc/tvbox/小米.json" }
+    ]
+  },
+  {
     "cat": "live",
     "name": "cluntop",
     "size": "920.4K",
@@ -140,6 +153,101 @@
       { "tag": "备份三线", "url": "https://0.12yue.de5.net/tvbox/live/suxuang.m3u" },
       { "tag": "备份四线", "url": "https://0.cdz.qzz.io/tvbox/live/suxuang.m3u" },
       { "tag": "备份五线", "url": "https://0.wdzb.eu.cc/tvbox/live/suxuang.m3u" }
+    ]
+  },
+  {
+    "cat": "live",
+    "name": "歌手直播",
+    "size": "73.7K",
+    "lines": [
+      { "tag": "原始线路", "url": "https://mgtv.ottiptv.cc/mglist.m3u" },
+      { "tag": "分流线路", "url": "https://0.wudaozhe.net/tvbox/live/歌手直播.m3u" },
+      { "tag": "全球线路", "url": "https://1.wudaozhe.net/tvbox/live/歌手直播.m3u" },
+      { "tag": "备份三线", "url": "https://0.12yue.de5.net/tvbox/live/歌手直播.m3u" },
+      { "tag": "备份四线", "url": "https://0.cdz.qzz.io/tvbox/live/歌手直播.m3u" },
+      { "tag": "备份五线", "url": "https://0.wdzb.eu.cc/tvbox/live/歌手直播.m3u" }
+    ]
+  },
+  {
+    "cat": "live",
+    "name": "斗鱼一起看",
+    "size": "168.6K",
+    "lines": [
+      { "tag": "原始线路", "url": "https://sub.ottiptv.cc/douyuyqk.m3u" },
+      { "tag": "分流线路", "url": "https://0.wudaozhe.net/tvbox/live/斗鱼一起看.m3u" },
+      { "tag": "全球线路", "url": "https://1.wudaozhe.net/tvbox/live/斗鱼一起看.m3u" },
+      { "tag": "备份三线", "url": "https://0.12yue.de5.net/tvbox/live/斗鱼一起看.m3u" },
+      { "tag": "备份四线", "url": "https://0.cdz.qzz.io/tvbox/live/斗鱼一起看.m3u" },
+      { "tag": "备份五线", "url": "https://0.wdzb.eu.cc/tvbox/live/斗鱼一起看.m3u" }
+    ]
+  },
+  {
+    "cat": "live",
+    "name": "B站直播",
+    "size": "42.4K",
+    "lines": [
+      { "tag": "原始线路", "url": "https://sub.ottiptv.cc/bililive.m3u" },
+      { "tag": "分流线路", "url": "https://0.wudaozhe.net/tvbox/live/B站直播.m3u" },
+      { "tag": "全球线路", "url": "https://1.wudaozhe.net/tvbox/live/B站直播.m3u" },
+      { "tag": "备份三线", "url": "https://0.12yue.de5.net/tvbox/live/B站直播.m3u" },
+      { "tag": "备份四线", "url": "https://0.cdz.qzz.io/tvbox/live/B站直播.m3u" },
+      { "tag": "备份五线", "url": "https://0.wdzb.eu.cc/tvbox/live/B站直播.m3u" }
+    ]
+  },
+  {
+    "cat": "music",
+    "name": "云端音源 v2.1.0",
+    "size": "10.2KB",
+    "lines": [
+      { "tag": "音源", "url": "https://tvbox.moliys.icu/yinyuan/云端音源 v2.1.0.js" }
+    ]
+  },
+  {
+    "cat": "music",
+    "name": "其他源",
+    "size": "112.1KB",
+    "lines": [
+      { "tag": "音源", "url": "https://tvbox.moliys.icu/yinyuan/其他源.js" }
+    ]
+  },
+  {
+    "cat": "music",
+    "name": "小熊猫音源1.1.2",
+    "size": "18.6KB",
+    "lines": [
+      { "tag": "音源", "url": "https://tvbox.moliys.icu/yinyuan/小熊猫音源1.1.2.js" }
+    ]
+  },
+  {
+    "cat": "music",
+    "name": "念心音源-V1.0.1",
+    "size": "26.4KB",
+    "lines": [
+      { "tag": "音源", "url": "https://tvbox.moliys.icu/yinyuan/念心音源-V1.0.1.js" }
+    ]
+  },
+  {
+    "cat": "music",
+    "name": "星空音源",
+    "size": "62.3KB",
+    "lines": [
+      { "tag": "音源", "url": "https://tvbox.moliys.icu/yinyuan/星空音源.js" }
+    ]
+  },
+  {
+    "cat": "music",
+    "name": "洛雪独家音源_v5(1)",
+    "size": "61.4KB",
+    "lines": [
+      { "tag": "音源", "url": "https://tvbox.moliys.icu/yinyuan/洛雪独家音源_v5(1).js" }
+    ]
+  },
+  {
+    "cat": "novel",
+    "name": "【新手必备】2159个综合书源",
+    "size": "2159个源",
+    "lines": [
+      { "tag": "书源", "url": "https://gcore.jsdelivr.net/gh/yuedu520/yuedu/250422.json" }
     ]
   },
   {
