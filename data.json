@@ -251,6 +251,78 @@
     ]
   },
   {
+    "cat": "novel",
+    "name": "【番茄小说】专属书源",
+    "size": "1个源",
+    "lines": [
+      { "tag": "书源", "url": "https://gcore.jsdelivr.net/gh/yuedu520/yuedu/250410.json" }
+    ]
+  },
+  {
+    "cat": "novel",
+    "name": "【69书源】起点小说专属源",
+    "size": "1个源",
+    "lines": [
+      { "tag": "书源", "url": "https://gcore.jsdelivr.net/gh/yuedu520/yuedu/250412.json" }
+    ]
+  },
+  {
+    "cat": "novel",
+    "name": "【超级精品】997个高质精选书源",
+    "size": "997个源",
+    "lines": [
+      { "tag": "书源", "url": "https://gcore.jsdelivr.net/gh/yuedu520/yuedu/250415.json" }
+    ]
+  },
+  {
+    "cat": "novel",
+    "name": "【三五中文网】书源",
+    "size": "1个源",
+    "lines": [
+      { "tag": "书源", "url": "https://gcore.jsdelivr.net/gh/yuedu520/yuedu/250416.json" }
+    ]
+  },
+  {
+    "cat": "novel",
+    "name": "粉丝漫画（漫画源）",
+    "size": "apifans.dushimh.com",
+    "lines": [
+      { "tag": "源地址", "url": "https://apifans.dushimh.com/" }
+    ]
+  },
+  {
+    "cat": "novel",
+    "name": "好看漫画（漫画源）",
+    "size": "www.9comic.cn",
+    "lines": [
+      { "tag": "源地址", "url": "https://www.9comic.cn/" }
+    ]
+  },
+  {
+    "cat": "novel",
+    "name": "微博博主（漫画源）",
+    "size": "m.weibo.cn",
+    "lines": [
+      { "tag": "源地址", "url": "https://m.weibo.cn" }
+    ]
+  },
+  {
+    "cat": "novel",
+    "name": "话本小说（漫画源）",
+    "size": "so.ihuaben.com",
+    "lines": [
+      { "tag": "源地址", "url": "https://so.ihuaben.com" }
+    ]
+  },
+  {
+    "cat": "novel",
+    "name": "漫客栈（漫画源）",
+    "size": "comic.mkzhan.com",
+    "lines": [
+      { "tag": "源地址", "url": "https://comic.mkzhan.com" }
+    ]
+  },
+  {
     "cat": "soft",
     "name": "影视仓手机最新版",
     "size": "夸克网盘",
